@@ -1,0 +1,18 @@
+* { box-sizing: border-box }
+a { color:#175b50 } textarea { width:100%;margin-bottom:.8rem;border:1px solid #77918d;padding:.8rem;font: .9rem/1.5 monospace }
+.scroll {overflow:auto} #message {white-space:pre-line} .commands {display:flex;flex-wrap:wrap;gap:.5rem} button:disabled{opacity:.5}
+body { margin: 0; color: #172f32; background: #f4f4eb; font: 1rem/1.5 "Inter", system-ui, sans-serif }
+main { max-width: 77rem; margin: auto; padding: 2rem clamp(1rem, 3vw, 3rem) }
+header { border-bottom: 3px solid #1b5850; margin-bottom: 1.5rem }
+header p { margin: .4rem 0 1rem } header p:first-child { font-weight: 700; color: #1b5850 }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; margin: .25rem 0 }
+h2 { font-size: 1.15rem; margin-top: 1.4rem }
+form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end }
+label { display: grid; gap: .3rem; font-size: .9rem }
+input, select, button { font: inherit; padding: .6rem; border: 1px solid #77918d; border-radius: .25rem }
+button { color: white; background: #175b50; cursor: pointer }
+.layout { display: grid; grid-template-columns: minmax(17rem, 1fr) minmax(18rem, 1.35fr); gap: 2rem }
+table { width: 100%; border-collapse: collapse } th, td { padding: .35rem; text-align: left; border-bottom: 1px solid #c3cfca }
+canvas { width: 100%; height: auto; background: #e7eee6; border-radius: .25rem }
+li { margin-bottom: .65rem } .legend { font-size: .85rem } #status { font-weight: 650 }
+@media (max-width: 720px) { .layout { grid-template-columns: 1fr } }

@@ -1,0 +1,13 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BWcontrole · Routenstudio</title><link rel="stylesheet" href="/app.css">
+<main><header><p>BWcontrole · <a href="/">Zum Fahrplanlabor</a></p><h1>Routenstudio</h1>
+<p>Routen-CSV bearbeiten, gleichnamige Linien prüfen und GeoJSON exportieren.</p></header>
+<label>CSV vom Gerät öffnen <input id="upload" type="file" accept=".csv,text/csv"></label>
+<label>Routendaten<textarea id="source" rows="10" spellcheck="false"></textarea></label>
+<div class="commands"><button id="analyze">Prüfen</button> <button id="save">CSV speichern</button>
+<button id="geo" disabled>GeoJSON speichern</button></div><p id="message" role="status"></p>
+<h2>Linien und Haltestellenabstände</h2><div class="scroll"><table><thead><tr><th>Zeile*</th><th>ID</th><th>Linie</th><th>Land</th>
+<th>Halte</th><th>Luftlinie km</th><th>Längstes Teilstück km</th><th>Nullstrecken</th></tr></thead><tbody id="lines"></tbody></table></div>
+<p>* Fortlaufende Routennummer ohne Kopfzeile. Gleiche Linien-IDs bleiben eigenständige Einträge.</p>
+<h2>Mögliche Übergänge</h2><ul id="transfers"></ul><h2>Wiederholte IDs im selben Bundesland</h2><ul id="variants"></ul>
+</main><script type="module" src="/routes.js"></script></html>

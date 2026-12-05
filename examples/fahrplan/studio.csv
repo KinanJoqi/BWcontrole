@@ -1,0 +1,5 @@
+id,name,bundesland,color,stops
+S5,S5,BW,#328a74,Hauptbahnhof|48.890|8.700;Marktplatz|48.896|8.713;Campus|48.908|8.728
+S5,S5,BW,#328a74,Campus|48.908|8.728;Kanalstraße|48.901|8.720;Hauptbahnhof|48.890|8.700
+B7,B7,BW,#b35141,Westbahnhof|48.889|8.680;Marktplatz|48.8963|8.7128;Museum|48.907|8.716
+S5,S5,BE,#476eaa,Berlin Ostkreuz|52.503|13.469;Berlin Lichtenberg|52.511|13.497

@@ -1,0 +1,13 @@
+id,name,lat,lon,transfer_min
+HA,Hauptbahnhof,48.890,8.700,4
+MA,Marktplatz,48.896,8.713,3
+KA,Kanalstraße,48.901,8.720,2
+UN,Campus,48.908,8.728,2
+WE,Westbahnhof,48.889,8.680,4
+BR,Stadtbrücke,48.898,8.704,2
+PA,Stadtpark,48.903,8.707,2
+MU,Museum,48.907,8.716,3
+NO,Nordbahnhof,48.917,8.720,3
+SI,Siedlung,48.913,8.739,1
+DE,Depot,48.878,8.681,2
+IN,Industriepark,48.873,8.674,2

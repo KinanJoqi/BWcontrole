@@ -6,6 +6,27 @@
 
 BWcontrole verbindet eine Deutschlandkarte für Bahnmeldungen mit eigenen Stadtansichten für den Nahverkehr vor Ort. So kann man entweder überregional nach einer Bahnlinie schauen oder sich auf das Netz einer einzelnen Stadt konzentrieren.
 
+## Fahrplanlabor und Routenstudio
+
+Die lokalen Werkzeuge ergänzen die öffentliche Karte um eine eigene Entwicklungsumgebung. Das **Fahrplanlabor** sucht Reisen und zeigt erreichbare Stationen. Das **Routenstudio** liest und bearbeitet CSV-Daten, berechnet Haltestellenabstände, findet mögliche Übergänge zwischen gleichnamigen Haltestellen und exportiert GeoJSON. Beide Oberflächen laufen ohne externe Kartendienste.
+
+![Reise von Hauptbahnhof zum Campus im lokalen Fahrplanlabor](docs/preview.png)
+
+```bash
+python3 -m fahrplan.web examples/fahrplan
+```
+
+Öffne anschließend `http://127.0.0.1:8765`. Der Link „Zum Routenstudio“ öffnet den Editor. Das fiktive Netz umfasst **12 Stationen, 26 Fahrten, 120 Halte und 8 gerichtete Fußwege**. Es dient zum reproduzierbaren Testen. Die öffentliche App verwendet ihre eigenen Verkehrs- und Meldedaten.
+
+| Experiment | Befehl |
+| --- | --- |
+| Reise mit Umstiegen und Fußwegen | `python3 -m fahrplan examples/fahrplan journey HA UN 08:00` |
+| Erreichbarkeit innerhalb von 20 Minuten | `python3 -m fahrplan examples/fahrplan reachable HA 08:00 --minutes 20` |
+| Fahrtausfälle und Verspätungen auswerten | `python3 -m fahrplan examples/fahrplan impact examples/fahrplan/stadtfest.json HA 08:00 --minutes 30` |
+| Routendateien vor einem Import prüfen | `python3 routes.py check examples/routes.csv` |
+
+[Fahrplandaten und Suchverfahren](docs/fahrplan.md) · [Routenstudio und Szenarien](docs/routenstudio.md)
+
 ## Was die App kann
 
 | Bereich | Funktionen |

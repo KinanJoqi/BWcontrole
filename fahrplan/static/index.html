@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BWcontrole · Fahrplanlabor</title><link rel="stylesheet" href="/app.css">
+<main>
+<header><p>BWcontrole · <a href="/studio">Zum Routenstudio</a></p><h1>Fahrplanlabor</h1><p>Eine Reise durch das fiktive Beispielnetz planen.</p></header>
+<form id="search">
+<label>Abfahrt<select required id="origin"></select></label>
+<label>Ziel<select required id="destination"></select></label>
+<label>Uhrzeit am Betriebstag<input id="time" required value="08:00" pattern="([0-3][0-9]|4[0-7]):[0-5][0-9]"></label>
+<label>Zeitbudget in Minuten<input id="budget" type="number" min="0" max="2879" value="20" required></label>
+<button>Verbindung suchen</button>
+</form>
+<p id="status" role="status"></p>
+<div class="layout"><section><h2>Reiseverlauf</h2><ol id="legs"></ol><h2>Im Zeitbudget erreichbar</h2>
+<table><thead><tr><th>Station</th><th>Ankunft</th><th>Dauer</th></tr></thead><tbody id="reachable"></tbody></table></section>
+<section><h2>Stationen und Reiseweg</h2><canvas width="760" height="500" aria-label="Schematische Stationskarte, Etappen sind links als Liste verfügbar"></canvas>
+<p class="legend">Bahn und Bus · durchgezogen &nbsp; Fußweg · gestrichelt</p></section></div></main>
+<script type="module" src="/app.js"></script></html>
