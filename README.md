@@ -28,6 +28,16 @@ Die Abdeckung und Genauigkeit der Linienverläufe unterscheiden sich je nach Sta
 
 Die Karte enthält neben Nutzermeldungen auch **automatisch erzeugte Beispielmeldungen**. Ein Punkt ist deshalb kein Beleg dafür, dass an diesem Ort gerade tatsächlich kontrolliert wird. Die App ist keine offizielle Auskunft eines Verkehrsunternehmens.
 
-## Dieses Repository
+## Routen vor dem Import prüfen
 
-Hier ist das Projekt dokumentiert. Die nutzbare Version läuft auf [bwcontrole.app](https://bwcontrole.app/); dieses Repository enthält keinen Quellcode für einen eigenen Betrieb.
+Das beiliegende Python-Werkzeug prüft die fünf Spalten `id,name,bundesland,color,stops` des Routen-Editors. Es meldet fehlerhafte Zeilen und die betroffene Haltestelle. Gültige Routen lassen sich als GeoJSON in einem Kartenprogramm ansehen. Python 3.10+ genügt.
+
+```bash
+python3 routes.py check examples/routes.csv
+python3 routes.py geojson examples/routes.csv > routes.geojson
+python3 -m unittest discover -s tests
+```
+
+Die Beispieldatei enthält zwei gekürzte S5-Datensätze. Jede CSV-Zeile ergibt ein eigenes GeoJSON-Feature. ID und Name dürfen sich wiederholen, auch bei Varianten im selben Bundesland. Die Haltestellen stehen im CSV als `Name|Breite|Länge`, im GeoJSON verwendet jede Koordinate die Reihenfolge `[Länge, Breite]`. Eine Linie braucht mindestens zwei Haltestellen. Die direkte Verbindung der Punkte visualisiert ihre Reihenfolge und bildet keinen vermessenen Gleisverlauf ab.
+
+Die Prüfung läuft lokal. Der vollständige Kartenbetrieb mit Supabase ist auf [bwcontrole.app](https://bwcontrole.app/) erreichbar.
